@@ -1,0 +1,59 @@
+services:
+  - type: web
+    name: telegram-drive-bot-local
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false
+      - key: TELEGRAM_API_ID
+        sync: false
+      - key: TELEGRAM_API_HASH
+        sync: false
+      - key: TELEGRAM_API_BASE_URL
+        value: http://127.0.0.1:8081
+      - key: LOCAL_BOT_API
+        value: "true"
+      - key: LOCAL_BOT_API_BINARY
+        value: /usr/local/bin/telegram-bot-api
+      - key: LOCAL_BOT_API_PORT
+        value: "8081"
+      - key: LOCAL_BOT_API_DATA_DIRECTORY
+        value: /tmp/telegram-bot-api-data
+      - key: LOCAL_BOT_API_TEMP_DIRECTORY
+        value: /tmp/telegram-bot-api-temp
+      - key: GOOGLE_CLIENT_ID
+        sync: false
+      - key: GOOGLE_CLIENT_SECRET
+        sync: false
+      - key: GOOGLE_REDIRECT_URI
+        sync: false
+      - key: UPDATE_MODE
+        value: polling
+      - key: TEMP_DIRECTORY
+        value: /tmp/telegram-drive-bot
+      - key: MAX_CONCURRENT_UPLOADS
+        value: "1"
+      - key: UPLOAD_CHUNK_SIZE
+        value: "8388608"
+      - key: DUPLICATE_MODE
+        value: rename
+      - key: AUTO_CREATE_FOLDERS
+        value: "false"
+      - key: ORGANIZATION_MODE
+        value: none
+      - key: OAUTH_STATE_TTL_SECONDS
+        value: "900"
+      - key: APPLICATION_NAME
+        value: Telegram Drive Bot
+      - key: LOG_LEVEL
+        value: INFO
+      - key: PORT
+        value: "10000"
+      - key: WEB_HOST
+        value: 0.0.0.0
+      - key: OWNER_TELEGRAM_ID
+        value: ""
